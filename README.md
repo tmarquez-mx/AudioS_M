@@ -1,7 +1,7 @@
 # AudioScript Multiplataforma (AM)
 
 Prototipo para transcribir entrevistas de forma local y revisar el texto junto con la grabación. Incluye whisper.cpp con los modelos Small Q5 y Medium Q5. 
-Es una evolución de AudioScript Contextual (solo Mac Sillicon) manteniendo su filosofía de trabajo local, privacidad, autonomía metodológica y accesibilidad económica. Ahora disponible para usuarios de Mac (Intel y Sillicon) y Windows (10 y 11), incluso con equipos desde 4 MB de RAM.
+AudioScript Multiplataforma retoma la filosofía de AudioScript Contextual, con énfasis en el trabajo local, la privacidad de los datos (nada se sube a la red, trabaja incluso sin Internet), la autonomía metodológica y la accesibilidad económica (es un proyecto académico freeware). El prototipo está diseñado para Mac con procesador Intel o Apple Silicon y para Windows 10 y 11 de 64 bits. Incluye un perfil experimental para equipos con 4 GB de RAM
 
 ## [Descargar la versión 0.2 para Windows y Mac](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.2)
 
