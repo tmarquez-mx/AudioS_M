@@ -3,6 +3,60 @@
 Prototipo para transcribir entrevistas de forma local y revisar el texto junto con la grabación. Incluye whisper.cpp con los modelos Small Q5 y Medium Q5. 
 AudioScript Multiplataforma retoma la filosofía de AudioScript Contextual, con énfasis en el trabajo local, la privacidad de los datos (nada se sube a la red, trabaja incluso sin Internet), la autonomía metodológica y la accesibilidad económica (es un proyecto académico freeware). El prototipo está diseñado para Mac con procesador Intel o Apple Silicon y para Windows 10 y 11 de 64 bits. Incluye un perfil experimental para equipos con 4 GB de RAM.
 
+## Descargar AudioScript Multiplataforma 0.7.1
+
+| Sistema | Descarga directa | Tamaño aproximado |
+| --- | --- | ---: |
+| Mac · Apple Silicon e Intel | [Descargar AM 0.7.1 para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.1/AudioScript-Multiplataforma-0.7.1-Mac.zip) | 731 MB |
+| Windows 10 y 11 · x64 | [Descargar AM 0.7.1 para Windows](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.1/AudioScript-Multiplataforma-0.7.1-Windows-x64.zip) | 848 MB |
+
+La [versión 0.7.1](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.7.1) es preliminar. Ambos ZIP incluyen Small Q5 y Medium Q5 y se distribuyen sin firma digital. En GitHub, elige el ZIP de tu sistema en **Assets**. Los archivos *Source code* no contienen los instaladores.
+
+## Novedades de la versión 0.7.1
+
+En **Transcribir audio → Modalidad, contexto y glosarios** puedes adaptar el borrador a tu forma de analizar las entrevistas.
+
+- **Limpia o verbatim.** La modalidad limpia reduce algunas vacilaciones. Verbatim busca conservar las muletillas y repeticiones que reconoce el modelo. Coteja el borrador con el audio, sobre todo si se superponen voces.
+- **Contexto.** Escribe una descripción breve de la entrevista o usa información de la ficha para orientar al modelo.
+- **Glosarios.** Añade nombres, siglas y términos especializados al proyecto o a una grabación. Puedes importar listas de texto en UTF-8. Los términos del material tienen prioridad. Revisa la vista previa para saber qué información recibirá el modelo dentro del límite de 200 bytes.
+
+### Otras mejoras desde la versión 0.5
+
+- **Biblioteca y respaldos.** Desde **Biblioteca → Gestionar** puedes trasladar proyectos entre equipos, crear respaldos y restaurarlos.
+- **Grabaciones largas.** Configura la duración de los segmentos y pasa de uno a otro durante la revisión. **Quick Split** permite dividir archivos WAV por tamaño.
+- **Participantes y análisis.** Registra atributos en la ficha de participantes y úsalos para filtrar el análisis. **Explorar** muestra nubes de palabras y concordancias. **Comparar** permite contrastar frecuencias por cada mil palabras.
+- **Anonimización.** Revisa los cambios y genera copias en TXT o PDF con seudónimos o franjas negras. Los originales se conservan.
+- **Manual gráfico.** Abre **Ayuda** o pulsa **F1** para consultar las 19 páginas del manual y buscar temas sin conexión.
+
+> **Privacidad.** La biblioteca local no está cifrada. Los originales, respaldos y otras exportaciones pueden conservar datos identificables. Revisa cada archivo antes de compartirlo.
+
+## Instalación de AM 0.7.1
+
+**Si ya usas AM**, cierra la aplicación y respalda tanto la biblioteca como las grabaciones originales antes de actualizar. Conserva los audios vinculados en su ubicación.
+
+### Mac
+
+1. Descomprime el ZIP completo y abre `Abrir en Mac.command` con conexión a internet. La preparación inicial puede requerir herramientas de desarrollo de Apple.
+2. El instalador prepara la aplicación en `~/Applications/AudioScript Multiplataforma 0.7.1/`. Elige **Fijar en el Dock** si quieres tener el icono a mano.
+3. Conserva la carpeta `Modelos` junto a la aplicación.
+
+El paquete de Mac se distribuye sin notarización. La instalación de esta versión está pendiente de validación en macOS y el soporte para Intel es experimental.
+
+### Windows
+
+1. Haz clic derecho en el ZIP y elige **Extraer todo**.
+2. Abre `AudioScript-Multiplataforma.exe` desde la carpeta extraída. No necesitas instalar Python.
+3. Mantén las carpetas `_internal` y `Modelos` junto al ejecutable. Para mover AM, traslada la carpeta completa.
+
+### Primera transcripción
+
+Una vez preparado el entorno puedes trabajar sin internet. Consulta **Transcribir audio → Evaluar equipo** y prueba con un fragmento corto. Con **4 GB de RAM**, empieza con Small Q5. Con **8 GB**, prueba Medium Q5 si queda memoria disponible. Son orientaciones pendientes de validación en equipos físicos de esas capacidades.
+
+Si interrumpes la transcripción, abre el mismo material y pulsa **Retomar tarea** para continuar con la configuración original. Corrige el borrador y selecciona **Usar borrador** para llevarlo a la mesa de trabajo.
+
+<details>
+<summary>Versiones anteriores · descargas e instrucciones de la 0.5 y enlace a la 0.2</summary>
+
 ## Descargar AudioScript Multiplataforma 0.5
 
 | Sistema | Descarga directa | Tamaño aproximado |
@@ -54,3 +108,6 @@ Para grabaciones largas, elige la duración de los segmentos. AM reúne el texto
 ## Versión anterior
 
 [Descargar la versión 0.2 para Windows y Mac](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.2)
+
+
+</details>
