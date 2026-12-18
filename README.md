@@ -1,6 +1,7 @@
 # AudioScript Multiplataforma (AM)
 
-Prototipo para transcribir entrevistas de forma local y revisar el texto junto con la grabación. Incluye whisper.cpp con los modelos Small Q5 y Medium Q5.
+Prototipo para transcribir entrevistas de forma local y revisar el texto junto con la grabación. Incluye whisper.cpp con los modelos Small Q5 y Medium Q5. 
+Es una evolución de AudioScript Contextual (solo Mac) manteniendo su filosofía de trabajo local, privacidad, autonomía metodológica y accesibilidad económica. Ahora disponible para usuarios de Mac y Windows, incluso con equipos desde 4 MB de RAM.
 
 ## [Descargar la versión 0.2 para Windows y Mac](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.2)
 
