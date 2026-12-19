@@ -7,10 +7,10 @@ AudioScript Multiplataforma retoma la filosofía de AudioScript Contextual, con 
 
 | Sistema | Descarga directa | Tamaño aproximado |
 | --- | --- | ---: |
-| Mac · Apple Silicon e Intel | [Descargar AM 0.7.1 para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.1/AudioScript-Multiplataforma-0.7.1-Mac.zip) | 731 MB |
-| Windows 10 y 11 · x64 | [Descargar AM 0.7.1 para Windows](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.1/AudioScript-Multiplataforma-0.7.1-Windows-x64.zip) | 848 MB |
+| Mac · Apple Silicon e Intel | [Descargar AM 0.7.1 para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.3/AudioScript-Multiplataforma-0.7.3-Mac.zip) | 731 MB |
+| Windows 10 y 11 · x64 | [Descargar AM 0.7.1 para Windows](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.3/AudioScript-Multiplataforma-0.7.3-Windows-x64.zip) | 848 MB |
 
-La [versión 0.7.1](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.7.1) es preliminar. Ambos ZIP incluyen Small Q5 y Medium Q5 y se distribuyen sin firma digital. En GitHub, elige el ZIP de tu sistema en **Assets**. Los archivos *Source code* no contienen los instaladores.
+La [versión 0.7.1](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.7.3) es preliminar. Ambos ZIP incluyen Small Q5 y Medium Q5 y se distribuyen sin firma digital. En GitHub, elige el ZIP de tu sistema en **Assets**. Los archivos *Source code* no contienen los instaladores.
 
 ## Novedades de la versión 0.7.1
 
