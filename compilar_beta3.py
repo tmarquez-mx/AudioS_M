@@ -14,10 +14,10 @@ def digest(path):
         return hashlib.file_digest(file,"sha256").hexdigest()
 
 def setup():
-    assert digest(src) == "2fbb6826e8ac2f3c657a15211ff5f034ab7b2b9e395b55acccc7c0c0c368239b"
+    assert digest(src) == "0fc367cfd07c1dbc31403a704a7e4e6757e1d9706537021743387148ebd8bbef"
     with zipfile.ZipFile(src) as z:
         z.extractall(stage)
-    assert digest(stage/"Manual-AM-0.8.0.pdf") == "4b3fec7ca8190676b7d4b3a92bcad56bcf03f79e33a12112904ce28459dce7d0"
+    assert digest(stage/"Manual-AM-0.8.0.pdf") == "231af4a7a13407d7ec4543f8cdd9d84447c04410cb1c7cedfb90d58d323ae0a4"
     sys.path.insert(0,str(stage))
     from motor import BUNDLED,check_model
     models = stage/"Modelos"
@@ -103,7 +103,7 @@ def windows():
     create_zip(folder,"Windows-x64")
 
 if sys.argv[1]=="combinar":
-    assert digest(src)=="2fbb6826e8ac2f3c657a15211ff5f034ab7b2b9e395b55acccc7c0c0c368239b"
+    assert digest(src)=="0fc367cfd07c1dbc31403a704a7e4e6757e1d9706537021743387148ebd8bbef"
     with zipfile.ZipFile(src) as z:
         z.extractall(stage)
     combine()

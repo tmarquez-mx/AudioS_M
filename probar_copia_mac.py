@@ -6,7 +6,7 @@ here=Path(__file__).resolve().parent
 import zipfile,hashlib,platform
 src=here/"Componentes"
 z=here/'Componentes-0.8.0-Beta3.zip'
-assert hashlib.sha256(z.read_bytes()).hexdigest()=='2fbb6826e8ac2f3c657a15211ff5f034ab7b2b9e395b55acccc7c0c0c368239b'
+assert hashlib.sha256(z.read_bytes()).hexdigest()=='0fc367cfd07c1dbc31403a704a7e4e6757e1d9706537021743387148ebd8bbef'
 with zipfile.ZipFile(z) as f:f.extractall(src)
 print(platform.machine(),platform.system(),flush=True)
 out=here/"capturas"
@@ -81,6 +81,42 @@ with tempfile.TemporaryDirectory(prefix='AM-leer-',ignore_cleanup_errors=True) a
     w.abrir_voces()
     QTest.qWait(180)
     dia=w.diarizacion
+    original=w.editor.toPlainText()
+    guardado=json.dumps(w.doc["diarizaciones"],sort_keys=True)
+    w.editor.clear()
+    w.doc["candidate"]={}
+    dia.tabs.setCurrentIndex(2)
+    def aviso(estado,paso):
+        QTest.qWait(110)
+        label=dia.aviso_copia
+        assert label.isVisible() and label.font().bold()
+        assert paso in label.text() and 'No es necesario volver a diarizar' in label.text()
+        assert not dia.salida.toPlainText() and not dia.contenido and not dia.rangos
+        assert not dia.exportar_docx.isEnabled() and not dia.exportar.isEnabled()
+        assert dia.salida.accessibleDescription()==label.text()
+        v=dia.salida.viewport().rect()
+        assert (label.geometry().center()-v.center()).manhattanLength()<=2
+        assert label.heightForWidth(label.width())<=label.height()
+        assert not dia.proceso
+        take(dia,'Aviso-'+estado)
+    dia.resize(910,840)
+    aviso("antes","Transcribe un segmento")
+    w.doc["candidate"]={"text":"[00:00] Texto pendiente."}
+    dia.resize(740,555)
+    dia.cambiar_pagina(2)
+    aviso("pendiente","Revisa el borrador")
+    assert guardado==json.dumps(w.doc["diarizaciones"],sort_keys=True)
+    dia.datos=dict(dia.datos,analizados=[[0,4000]])
+    dia.cambiar_pagina(2)
+    aviso("parcial","los tramos ya analizados")
+    w.doc["candidate"]={}
+    w.editor.setPlainText(original)
+    w.change()
+    assert w.save()
+    dia.actualizar()
+    assert not dia.aviso_copia.isVisible() and not dia.salida.accessibleDescription()
+    assert guardado==json.dumps(w.doc["diarizaciones"],sort_keys=True)
+    print("Aviso centrado en negritas, borrador pendiente y alcance parcial OK.")
     dia.tabs.setCurrentIndex(1)
     for key,c in zip(['l','i'],dia.selectores.values()):
         c.setCurrentIndex(c.findData(key))
