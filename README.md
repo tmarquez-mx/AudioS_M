@@ -118,6 +118,22 @@ En **Word limpio** y **Word contextual**, activa **Incluir diarización revisada
 
 <p align="center"><img src="./assets/audioscript/word.png" width="600" alt="Panel de exportación con Word contextual seleccionado y la casilla Incluir diarización revisada activa."></p>
 
+#### Ejemplo de Word contextual
+
+En *Volver a casa al anochecer*, Luz entrevista a Inés sobre el regreso a casa después de clase. [Descargar la entrevista ficticia en Word (.docx)](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual.docx)
+
+**Primera página · Ficha y transcripción**
+
+La ficha recoge las fechas, el objetivo y el contexto de la entrevista. En las líneas 5–7, Inés cuenta por qué cambió de ruta. Su respuesta aparece resaltada en verde, seguida del código **Seguridad** y del memo *Elegir la ruta*.
+
+<p align="center"><img src="./assets/audioscript/word-contextual-inicio.png" width="800" alt="Primera página de Volver a casa al anochecer. La ficha precede al diálogo numerado entre Luz e Inés, con los seudónimos en negrita y las citas resaltadas en verde."></p>
+
+**Última página · Memos y libro de códigos**
+
+El memo *El costo de volver sola* plantea una pregunta sobre la decisión de Inés de dejar el taller de fotografía. El libro de códigos reúne las definiciones y el número de usos. En el archivo de Word, sigue el enlace **18–19** de la fila **Gastos** para volver a esa respuesta.
+
+<p align="center"><img src="./assets/audioscript/word-contextual-final.png" width="800" alt="Última intervención de Inés con su memo y el libro de códigos. Gastos, Redes de apoyo y Seguridad tienen dos usos cada uno y enlaces a las líneas de la transcripción."></p>
+
 ### Guardar, respaldar y trasladar el trabajo
 
 - Crea y verifica respaldos locales o en otra unidad. Puedes buscar un respaldo y restaurarlo como proyecto independiente. La Mesa guarda tus ediciones automáticamente. Haz respaldos completos con regularidad.
