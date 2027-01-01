@@ -1,0 +1,26 @@
+name: Comprobar segmentos, fichas y vista de Mesa en Mac
+on:
+  push:
+    branches: [entrega/080-beta3]
+    paths: ['seis_segmentos.py', '.github/workflows/segmentos3.yml']
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m zipfile -e Componentes-0.8.0-Beta3.zip Componentes
+          python -m pip install --only-binary=:all: -r Componentes/requirements.txt
+          python -u -B seis_segmentos.py
