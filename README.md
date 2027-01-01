@@ -3,29 +3,31 @@
   <img src="./assets/audioscript/portada.png" width="100%" alt="AudioScript Contextual Multiplataforma. Vista panorámica del Paseo de la Reforma en la Ciudad de México. Cuatro recuadros amarillos muestran fragmentos ficticios de conversaciones de peatones. «¿Cruzamos?», «Te espero.», «Por aquí.», «¿Un café?». Al fondo se distingue la silueta negra del Ángel de la Independencia.">
 </picture>
 
-**AM 0.7.7** · [Versión preliminar](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.7.7)
+**[AudioScript Multiplataforma 0.8.0 Beta 2](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.2)**
 
-**[Descargar para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.7/AudioScript-Multiplataforma-0.7.7-Mac.zip)** · 732 MB  
-**[Descargar para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.7/AudioScript-Multiplataforma-0.7.7-Windows-x64.zip)** · 847 MB
+**[Descargar para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Mac.zip)** · Apple Silicon e Intel · 1,69 GB  
+**[Descargar para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Windows-x64.zip)** · 868 MB
 
-Prototipo para transcribir entrevistas de forma local y revisar el texto junto con la grabación. Incluye whisper.cpp con los modelos Small Q5 y Medium Q5.
+[Manual ilustrado de 35 páginas](./docs/Manual-AM-0.8.0-Beta2.pdf) · [Guía rápida](./docs/AudioScript.pdf) · [Huellas SHA-256](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.2)
 
-AudioScript Multiplataforma retoma la filosofía de AudioScript Contextual, con énfasis en el trabajo local, la privacidad de los datos (nada se sube a la red, trabaja incluso sin Internet), la autonomía metodológica y la accesibilidad económica (es un proyecto académico freeware). El prototipo está diseñado para Mac con procesador Intel o Apple Silicon y para Windows 10 y 11 de 64 bits. Incluye un perfil experimental para equipos con 4 GB de RAM.
+AudioScript permite transcribir entrevistas en tu equipo y revisar el texto junto con la grabación. Incluye whisper.cpp con los modelos Small Q5 y Medium Q5.
+
+Es un proyecto académico gratuito que retoma la filosofía de AudioScript Contextual. Tus entrevistas y transcripciones se procesan en tu equipo, incluso sin conexión. La instalación de módulos opcionales como la diarización requiere una descarga.
 
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/audioscript/detalle-movil.png">
   <img src="./assets/audioscript/detalle.png" width="100%" alt="Escucha, transcribe, codifica y exporta.">
 </picture>
 
-[Instalación](#instalación) · [Ejemplo TXT](./assets/audioscript/volver-a-casa.txt) · [Primeros pasos](#primeros-pasos) · [Leer en PDF](./docs/AudioScript.pdf)
+[Instalación](#instalación) · [Ejemplo TXT](./assets/audioscript/volver-a-casa.txt) · [Primeros pasos](#primeros-pasos)
 
-### Novedades de AM 0.7.7
+### Novedades de la Beta 2
 
-- **Biblioteca en Mac**. Se corrigió un fallo que podía cerrar la aplicación al entrar desde **Abrir proyecto** o **Ver proyectos**. El verde claro señala el material más reciente. Al entrar, ninguna fila queda seleccionada.
-- **Selección accesible**. Al marcar una fila con el ratón, el teclado o la accesibilidad de macOS, el contador y los botones se actualizan al mismo tiempo. Usa <kbd>Espacio</kbd> para seleccionar, <kbd>Intro</kbd> para abrir y <kbd>Esc</kbd> para quitar la selección.
-- **Bibliotecas grandes**. AM muestra hasta 36 filas por página y las reutiliza para ahorrar memoria. Puedes pasar de una página a otra sin perder la selección.
-
-[Guía completa de AM 0.7.7](./docs/Guia-AM-0.7.7.md) · [Texto íntegro de la versión anterior](./docs/Guia-AM-0.7.6.md)
+- **Mac listo para instalar**. El ZIP contiene una aplicación para Apple Silicon y otra para Intel. Elige la de tu procesador. Ya puedes instalarla sin descargar Python ni compilar.
+- **Biblioteca separada**. Con **Archivo → Abrir modo de pruebas** puedes practicar con una biblioteca y preferencias independientes. Vuelve a abrir ese modo para recuperar tu trabajo.
+- **Selección con el teclado**. En Proyectos y materiales, <kbd>Espacio</kbd> selecciona, <kbd>Intro</kbd> abre y <kbd>Esc</kbd> desmarca la fila. En Solo Mesa, <kbd>Esc</kbd> sale de pantalla completa.
+- **Medición de memoria**. Si el sistema limita la consulta, puedes seguir trabajando. «RAM parcial» indica que solo pudieron medirse algunos procesos.
+- **Revisión de voces**. Antes de vincular cada voz con una ficha, escucha turnos alternos de ambas personas. Revisa las dudas en **Revisar intervenciones**. Los seudónimos aparecen en negrita en **Copia con voces**, **Word limpio** y **Word contextual**.
 
 <a name="volver-a-casa-al-anochecer"></a>
 
@@ -72,19 +74,17 @@ Guarda el [ejemplo en TXT](./assets/audioscript/volver-a-casa.txt). En un proyec
 
 ## <img src="./assets/audioscript/03-instalacion.svg" alt="Instalación">
 
-**Si ya usas AM**, cierra la aplicación y respalda la biblioteca y las grabaciones originales antes de actualizar.
+**Si ya usas AM**, guarda una copia portátil de tus proyectos, respalda los audios y cierra las otras versiones antes de actualizar. Las versiones 0.8 comparten la biblioteca habitual.
 
-**[Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.7/AudioScript-Multiplataforma-0.7.7-Windows-x64.zip)**  
-Extrae el ZIP completo y abre `AudioScript-Multiplataforma.exe`. Mantén las carpetas `_internal` y `Modelos` junto al ejecutable.
+**[Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Windows-x64.zip)**  
+Extrae todo en una carpeta nueva. Abre `AudioScript-0.8.0-Beta2.exe` y conserva la carpeta `_internal` junto al programa.
 
-**[macOS](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.7.7/AudioScript-Multiplataforma-0.7.7-Mac.zip)**  
-Extrae el ZIP y abre `Abrir en Mac.command` con internet la primera vez. Después, abre AM desde **Aplicaciones**. El soporte para Mac Intel es experimental.
+**[macOS](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Mac.zip)**  
+Extrae el ZIP, elige **Apple Silicon** o **Intel** según tu procesador y arrastra la aplicación a **Aplicaciones**.
 
-Ambos paquetes son de prueba y carecen de firma de distribución. Pulsa <kbd>F1</kbd> en la app para consultar el manual sin conexión.
+Ambos paquetes carecen de firma de distribución. La aplicación para Mac tampoco está notarizada. Mantén activas las protecciones del sistema.
 
-Para empezar con **4 GB de RAM**, elige Small Q5. Con **8 GB**, puedes probar Medium Q5 si tienes memoria disponible.
-
-[Guía completa, novedades y versiones anteriores](./docs/Guia-AM-0.7.7.md)
+Pulsa <kbd>F1</kbd> o abre **Ayuda** para consultar el manual sin conexión. Para empezar con 4 GB de RAM, elige Small Q5. Con 8 GB, puedes probar Medium Q5 si tienes memoria disponible.
 
 <a name="antes-de-compartir"></a>
 
@@ -92,7 +92,4 @@ Para empezar con **4 GB de RAM**, elige Small Q5. Con **8 GB**, puedes probar Me
 
 La transcripción se procesa en tu equipo. La biblioteca y los respaldos se guardan **sin cifrar**. Crea una copia anonimizada y revisa nombres, fechas, lugares y otros detalles que puedan identificar a alguien.
 
-<picture>
-  <source media="(max-width: 640px)" srcset="./assets/audioscript/cierre-movil.png">
-  <img src="./assets/audioscript/cierre.png" width="100%" alt="AudioScript 0.7.7 · F1 abre el manual de la aplicación.">
-</picture>
+[Versiones anteriores](https://github.com/tmarquez-mx/AudioS_M/releases) · [Guía de AM 0.7.7](./docs/Guia-AM-0.7.7.md) · [Guía de AM 0.7.6](./docs/Guia-AM-0.7.6.md)
