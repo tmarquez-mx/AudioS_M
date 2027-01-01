@@ -1,0 +1,75 @@
+name: AudioScript 0.8.0 Beta 3
+on:
+  push:
+    branches: [entrega/080-beta3]
+permissions:
+  contents: read
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, tipo: arm64}
+          - {os: macos-15-intel, tipo: x86_64}
+          - {os: windows-2022, tipo: windows}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python compilar_beta3.py ${{ matrix.tipo }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: am-${{ matrix.tipo }}
+          path: productos/*
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+
+  empaquetar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: binarios
+          pattern: am-*
+          merge-multiple: true
+      - run: |
+          python compilar_beta3.py combinar
+          cp binarios/*-Windows-x64.zip productos/
+          cd productos
+          sha256sum *.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AudioScript-Beta3-Mac
+          path: productos/*-Mac.zip
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AudioScript-Beta3-Windows-x64
+          path: productos/*-Windows-x64.zip
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+      - run: cat productos/SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SHA256-Beta3
+          path: productos/SHA256SUMS
+          retention-days: 14
+          if-no-files-found: error
