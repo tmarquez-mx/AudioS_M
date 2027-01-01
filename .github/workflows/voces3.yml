@@ -1,0 +1,32 @@
+name: Comprobar Copia con voces en Mac
+on:
+  push:
+    branches: [entrega/080-beta3]
+    paths: ['probar_copia_mac.py', '.github/workflows/voces3.yml']
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m zipfile -e Componentes-0.8.0-Beta3.zip Componentes
+          python -m pip install --only-binary=:all: -r Componentes/requirements.txt
+          python -B probar_copia_mac.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Copia-con-voces-${{ matrix.os }}
+          path: capturas/*.png
+          retention-days: 14
+          if-no-files-found: error
