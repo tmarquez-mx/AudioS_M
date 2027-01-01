@@ -3,16 +3,16 @@
   <img src="./assets/audioscript/portada.png" width="100%" alt="AudioScript Contextual Multiplataforma. Vista panorámica del Paseo de la Reforma en la Ciudad de México. Cuatro recuadros amarillos muestran fragmentos ficticios de conversaciones de peatones. «¿Cruzamos?», «Te espero.», «Por aquí.», «¿Un café?». Al fondo se distingue la silueta negra del Ángel de la Independencia.">
 </picture>
 
-**[AudioScript Contextual Multiplataforma · 0.8.0 Beta 2](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.2)**
+**[AudioScript Contextual Multiplataforma · 0.8.0 Beta 3](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.3)**
 
 AudioScript es una aplicación académica gratuita para transcribir y analizar entrevistas en tu computadora. Puedes escuchar una respuesta mientras corriges el texto, reunir citas por tema y volver a la grabación desde tus anotaciones.
 
-**[Descargar para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Windows-x64.zip)** · 868 MB  
-**[Descargar para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Mac.zip)** · Apple Silicon e Intel · 1,69 GB
+**[Descargar para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Windows-x64.zip)** · 870 MB  
+**[Descargar para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Mac.zip)** · Apple Silicon e Intel · 1,69 GB
 
 [Funciones](#funciones) · [Instalar en Windows](#windows-x64) · [Instalar en Mac](#mac) · [Entrevista de ejemplo](#volver-a-casa-al-anochecer)
 
-[Manual ilustrado de 35 páginas](./docs/Manual-AM-0.8.0-Beta2.pdf) · [Guía rápida](./docs/AudioScript.pdf) · [Techiholic Labs](https://techiholic.netlify.app/audioscript-multiplataforma)
+[Manual ilustrado de 39 páginas](./docs/Manual-AM-0.8.0-Beta3.pdf) · [Guía rápida de 4 páginas](./docs/AudioScript.pdf) · [Techiholic Labs](https://techiholic.netlify.app/audioscript-multiplataforma)
 
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/audioscript/detalle-movil.png">
@@ -26,6 +26,7 @@ AudioScript es una aplicación académica gratuita para transcribir y analizar e
 - **Biblioteca.** Crea proyectos con varios materiales, busca por nombre o archivo, vuelve al material marcado como **Reciente** y mueve entrevistas entre proyectos. Puedes cambiar la ubicación de la biblioteca.
 - **Importación.** Abre una grabación en un proyecto rápido o elige dónde guardarla sin seleccionar antes otra fila. Arrastra un archivo WAV, MP3, M4A, MP4, FLAC, OGG o AAC a la Mesa. También puedes importar texto en TXT y volver a vincular un audio si cambió de carpeta.
 - **Fichas.** Registra el objetivo, el contexto, las fechas y quién entrevistó o transcribió. Guarda seudónimos, roles y criterios propios de cada participante, reutiliza fichas del proyecto e inserta etiquetas de hablante en el texto.
+- **Etiquetas de hablante.** En **Participantes → Cambiar etiqueta**, puedes cambiar `ent` por `ENT` o usar una frase como `ENTREVISTADORA PRINCIPAL`. AudioScript conserva la escritura elegida y actualiza los turnos y las citas vinculadas. Las variantes de mayúsculas y minúsculas pertenecen a una misma ficha. El seudónimo que usas para mostrar la voz se edita por separado.
 - **Navegación.** Usa las flechas para desplazarte, <kbd>Espacio</kbd> para seleccionar, <kbd>Intro</kbd> para abrir y <kbd>Esc</kbd> para desmarcar. Puedes seleccionar varias filas y recorrer la biblioteca por páginas.
 
 <details>
@@ -56,25 +57,50 @@ AudioScript es una aplicación académica gratuita para transcribir y analizar e
 
 ### Distinguir las voces de una entrevista
 
-La **diarización** propone cuándo interviene cada voz. Está pensada para entrevistas individuales con dos voces principales. En grupos focales, con ruido o si varias personas hablan a la vez, las asignaciones pueden ser poco fiables.
+La **diarización** propone cuándo interviene cada voz. Funciona mejor en entrevistas individuales con dos voces claras. El ruido, las voces simultáneas y los grupos focales pueden producir atribuciones equivocadas.
 
-1. Vincula una grabación a un material de tipo **Entrevista**. Instala el módulo opcional desde **Diarización** y pulsa **Analizar grabación**. Puedes analizar el audio incluso antes de transcribirlo y continuar en segundo plano.
-2. En **Revisar intervenciones**, escucha varios turnos de P1 y P2. Puedes filtrar pendientes, reasignar, excluir o restaurar turnos, fusionar P2 con P1 y deshacer cambios.
-3. Elige las fichas de **Participantes** o escribe los seudónimos y pulsa **Aplicar seudónimos**. Puedes desactivar la revisión para esa grabación y retomarla después. **Volver a analizar** sustituye la revisión anterior.
-4. Abre **Copia con voces** para revisar el resultado y guardar una copia en TXT o Word. Los seudónimos aparecen en **negrita** en la vista y en Word. El TXT conserva el texto plano.
+Vincula el audio a un material de tipo **Entrevista**. En la parte inferior de la Mesa, abre **Diarización**, instala los modelos una vez y elige cuánto audio analizar.
+
+| Modalidad | Cuándo usarla | Qué se analiza |
+| --- | --- | --- |
+| **Automática** | Quieres avanzar al ritmo de la transcripción. Actívala en **Diarización** o **Transcribir audio**. | Al pulsar **Usar borrador**, se procesan solo los tramos incorporados a la Mesa que aún no se han analizado. Editar texto, dejar un borrador pendiente o descartarlo no inicia otro análisis. |
+| **Selectiva** | Necesitas un segmento o varios tramos separados. | Deja el campo vacío para el segmento actual o escribe, por ejemplo, `1, 3-5` para analizar los segmentos 1, 3, 4 y 5. El segmento 2 queda fuera. |
+| **Completa** | Quieres distinguir las voces de toda la entrevista, incluso antes de transcribir. | **Analizar grabación** recorre todo el audio vinculado, aunque solo hayas transcrito una parte. |
+
+<details>
+<summary>Ver cómo seleccionar tramos separados</summary>
+
+![Diarización selectiva con los segmentos 1, 3, 4 y 5 elegidos.](./assets/audioscript/modos.png)
+
+</details>
+
+1. En **Revisar intervenciones**, escucha varios turnos de P1 y P2. Puedes filtrar pendientes, reasignar, excluir o restaurar turnos, fusionar P2 con P1 y deshacer cambios.
+2. Elige las fichas de **Participantes** o escribe los seudónimos y pulsa **Aplicar seudónimos**. Puedes desactivar la revisión para esa grabación y retomarla después.
+3. En la Mesa, activa **Mostrar diarización revisada**. Los seudónimos aparecen en negrita al margen del texto. Comprueba los turnos **Por revisar**. Puedes seleccionar citas, codificar y escribir memos. Los seudónimos del margen quedan fuera del texto original. Oculta la vista cuando quieras.
+4. Abre **Copia con voces** y guarda una copia en Word o TXT. Word conserva los seudónimos en negrita. TXT guarda texto plano.
+
+**Si diarizaste antes de transcribir**, puedes escuchar las intervenciones desde el primer momento. Para ver la copia, transcribe un segmento, revisa el borrador y pulsa **Usar borrador**. Si transcribes a mano, añade marcas de tiempo con **+ Marca**. **No es necesario volver a diarizar los tramos ya analizados.**
+
+> Antes de repetir un análisis, comprueba el alcance que muestra el aviso. La selección sustituye las asignaciones y exclusiones de los tramos elegidos. Repetir la grabación completa sustituye también los seudónimos y las correcciones de toda la entrevista.
 
 ![Revisión de 12 turnos preparados para el ejemplo, con P1 vinculada a Luz y P2 a Inés.](./assets/audioscript/intervenciones.png)
 
 *Los turnos de esta captura se prepararon para ilustrar la revisión. El [ejemplo en TXT](./assets/audioscript/volver-a-casa.txt) sirve para practicar el análisis de texto. La diarización requiere audio.*
 
 <details>
-<summary>Ver la copia con los seudónimos de Luz e Inés</summary>
+<summary>Ver el aviso antes de transcribir y la copia con las voces de Luz e Inés</summary>
+
+![Aviso centrado que explica cómo incorporar texto sin volver a diarizar.](./assets/audioscript/aviso-copia.png)
 
 ![Copia con voces con las marcas y los dos seudónimos en negrita.](./assets/audioscript/voces.png)
 
 </details>
 
+![Mesa con Mostrar diarización revisada activo, los seudónimos Luz e Inés al margen y una cita seleccionada para codificar.](./assets/audioscript/margen.png)
+
 ### Codificar y analizar
+
+Puedes escribir memos desde la primera escucha. Antes de codificar de manera sistemática, conviene comprobar el texto, las marcas de tiempo y quién habla en cada cita.
 
 - **Citas y memos.** Selecciona un pasaje para asignarle uno o varios códigos o escribir una nota de interpretación. Edita y elimina anotaciones, vuelve a la cita y guarda un memo general del proyecto.
 - **Libro de códigos.** Crea, define y renombra categorías para todo el proyecto. Consulta cuántas veces se usó cada una y modifica una asignación individual cuando haga falta.
@@ -105,7 +131,7 @@ La exportación utiliza el texto guardado en la Mesa. Si quieres incluir un borr
 | Salida | Qué puedes hacer |
 | --- | --- |
 | **Word limpio** | Entregar la transcripción sin anotaciones, completa o por segmentos, con numeración fija o automática. |
-| **Word contextual** | Leer las citas resaltadas con sus códigos y memos. Incluir la ficha, el catálogo de participantes y el libro de códigos con referencias a las citas. |
+| **Word contextual** | Leer las citas resaltadas con sus códigos y memos. Elegir si se incluyen la ficha, el catálogo de participantes y los anexos de análisis. |
 | **Informes Word** | Obtener frecuencias y concordancias o comparar dos entrevistas del mismo proyecto. |
 | **TXT y Excel** | Guardar el texto con anotaciones en TXT o revisar los memos y códigos en una hoja de cálculo. |
 | **Explorador HTML** | Consultar sin conexión el panorama, la transcripción y las anotaciones. Filtrar por voz o tema, cruzar códigos y abrir el contexto de cada fragmento. |
@@ -116,11 +142,24 @@ La exportación utiliza el texto guardado en la Mesa. Si quieres incluir un borr
 
 En **Word limpio** y **Word contextual**, activa **Incluir diarización revisada** para conservar los seudónimos en negrita. Necesitas una revisión activa y texto con marcas de tiempo.
 
-<p align="center"><img src="./assets/audioscript/word.png" width="600" alt="Panel de exportación con Word contextual seleccionado y la casilla Incluir diarización revisada activa."></p>
+En **Anexos al final del documento**, marca por separado los que necesites.
+
+| Para consultar | Anexos disponibles |
+| --- | --- |
+| Cómo se interpretaron las citas | Libro de códigos con referencias, concentrado de memos y citas por código |
+| El contexto de la investigación | Memo general del proyecto |
+| Qué aporta cada participante | Participación por hablante, frecuencias léxicas y matriz de códigos por participante |
+
+Puedes incluir los memos junto a sus citas, reunirlos al final o hacer ambas cosas. Antes de compartir un fragmento, revisa el memo general del proyecto, que puede aludir a otras entrevistas.
+
+<p align="center"><img src="./assets/audioscript/word.png" width="680" alt="Exportar la revisión actual en Word contextual con siete casillas de anexos independientes y la opción de incluir la diarización revisada."></p>
 
 #### Ejemplo de Word contextual
 
-En *Volver a casa al anochecer*, Luz entrevista a Inés sobre el regreso a casa después de clase. [Descargar la entrevista ficticia en Word (.docx)](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual.docx)
+En *Volver a casa al anochecer*, Luz entrevista a Inés sobre el regreso a casa después de clase. Las dos capturas muestran el ejemplo breve. Descarga la versión que quieras consultar en Word.
+
+- [Ejemplo breve con los memos junto a las citas y el libro de códigos](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual.docx)
+- [Ejemplo de la Beta 3 con los siete anexos, incluido en los paquetes](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual-Beta3.docx)
 
 **Primera página · Ficha y transcripción**
 
@@ -146,19 +185,19 @@ El memo *El costo de volver sola* plantea una pregunta sobre la decisión de In�
 
 ### Windows x64
 
-1. [Descarga el ZIP para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Windows-x64.zip).
+1. [Descarga el ZIP para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Windows-x64.zip).
 2. En el Explorador de archivos, haz clic derecho en el ZIP y elige **Extraer todo**. Indica una carpeta nueva y espera a que termine la extracción.
-3. Abre la carpeta extraída y ejecuta `AudioScript-0.8.0-Beta2.exe`. Es una aplicación portátil. Conserva `_internal` junto al ejecutable.
+3. Abre la carpeta extraída y ejecuta `AudioScript-0.8.0-Beta3.exe`. Es una aplicación portátil. Conserva `_internal` junto al ejecutable.
 4. Para abrirla desde el escritorio, crea un acceso directo al ejecutable.
 
 ### Mac
 
 1. Abre el menú **Apple → Acerca de esta Mac**. Si ves un chip de la serie M, elige **Apple Silicon**. Si el procesador dice Intel, elige **Intel**.
-2. [Descarga el ZIP para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.2/AudioScript-Multiplataforma-0.8.0-Beta2-Mac.zip) y descomprímelo. Incluye las dos versiones.
-3. Abre la carpeta de tu procesador y arrastra **AudioScript Multiplataforma 0.8.0 Beta 2** a **Aplicaciones**.
+2. [Descarga el ZIP para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Mac.zip) y descomprímelo. Incluye las dos versiones.
+3. Abre la carpeta de tu procesador y arrastra **AudioScript Multiplataforma 0.8.0 Beta 3** a **Aplicaciones**.
 4. Abre la copia que quedó en **Aplicaciones**. Ya incluye los componentes necesarios para transcribir.
 
-> Ambos paquetes carecen de firma de distribución y la aplicación para Mac aún no tiene notarización de Apple. Puedes consultar las [huellas SHA-256 de los ZIP](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.2). Si el sistema bloquea la apertura, mantén las protecciones activas y consulta a quien distribuye la aplicación.
+> Ambos paquetes carecen de firma de distribución y la aplicación para Mac aún no tiene notarización de Apple. Puedes consultar las [huellas SHA-256 de los ZIP](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.3). Si el sistema bloquea la apertura, mantén las protecciones activas y consulta a quien distribuye la aplicación.
 
 ### Primeros pasos
 
