@@ -1,0 +1,44 @@
+name: AudioScript 0.8.0 Beta 4
+on:
+  push:
+    branches: [entrega/080-beta4]
+    paths: ['Componentes-0.8.0-Beta4.zip', 'compilar_beta4.py', 'prueba_beta4.py', '.github/workflows/beta4.yml']
+permissions:
+  contents: read
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, tipo: arm64}
+          - {os: macos-15-intel, tipo: x86_64}
+          - {os: windows-2022, tipo: windows}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python compilar_beta4.py ${{ matrix.tipo }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AudioScript-Beta4-${{ matrix.tipo }}
+          path: productos/*
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pruebas-Beta4-${{ matrix.tipo }}
+          path: |
+            prueba-beta4.json
+            productos/*.sha256
+            fichas.png
+            exportar-voces.png
+          retention-days: 14
+          if-no-files-found: error

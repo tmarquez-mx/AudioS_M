@@ -1,20 +1,20 @@
 """Empaqueta una versión de AudioScript con los dos modelos locales verificados."""
 from pathlib import Path
-import hashlib, os, platform, shutil, subprocess, sys, tarfile, zipfile
+import hashlib, os, platform, shutil, subprocess, sys, zipfile
 
 base = Path.cwd()
 stage = base / "Componentes"
-src = base / "Componentes-0.8.0-Beta3.zip"
+src = base / "Componentes-0.8.0-Beta4.zip"
 out = base / "productos"
 out.mkdir(exist_ok=True)
-name = "AudioScript Multiplataforma 0.8.0 Beta 3"
-prefix = "AudioScript-Multiplataforma-0.8.0-Beta3"
+name = "AudioScript Multiplataforma 0.8.0 Beta 4"
+prefix = "AudioScript-Multiplataforma-0.8.0-Beta4"
 def digest(path):
     with path.open("rb") as file:
         return hashlib.file_digest(file,"sha256").hexdigest()
 
 def setup():
-    assert digest(src) == "0fc367cfd07c1dbc31403a704a7e4e6757e1d9706537021743387148ebd8bbef"
+    assert digest(src) == "9314cf0d01c4bb0f11b92eafd2e6e73cc459a7210de96d88c3d66f7ef939c149"
     with zipfile.ZipFile(src) as z:
         z.extractall(stage)
     assert digest(stage/"Manual-AM-0.8.0.pdf") == "231af4a7a13407d7ec4543f8cdd9d84447c04410cb1c7cedfb90d58d323ae0a4"
@@ -36,10 +36,13 @@ def setup():
     subprocess.run([sys.executable,"-m","pip","install","--only-binary=:all:",
                     "-r","requirements.txt","pyinstaller==6.19.0"],check=True)
 
+    subprocess.run([sys.executable,str(base/"prueba_beta4.py")], cwd=base, check=True,
+                   env=dict(os.environ,QT_QPA_PLATFORM="offscreen",PYTHONUTF8="1"),timeout=150)
+
 def docs(folder):
     shutil.copy2(stage/"LEEME.txt",folder/"LEEME.txt")
-    shutil.copy2(stage/"Manual-AM-0.8.0.pdf",folder/"Manual-AM-0.8.0-Beta3.pdf")
-    for n in ("Guia-rapida-AM-0.8.0-Beta3.pdf","Ejemplo-Word-contextual-Beta3.docx","volver-a-casa.txt"):
+    shutil.copy2(stage/"Manual-AM-0.8.0.pdf",folder/"Manual-AM-0.8.0-Beta4.pdf")
+    for n in ("Guia-rapida-AM-0.8.0-Beta4.pdf","Ejemplo-Word-contextual-Beta4.docx","volver-a-casa.txt"):
         shutil.copy2(stage/n,folder/n)
     shutil.copytree(stage/"Licencias",folder/"Licencias")
 
@@ -61,7 +64,14 @@ def create_zip(folder,suffix):
                 z.write(f,n+"/")
     with zipfile.ZipFile(dest) as z:
         assert z.testzip() is None
+        from motor import BUNDLED
+        for model,size,sha in BUNDLED.values():
+            rows = [f for f in z.infolist() if f.filename.endswith("/Modelos/"+model) and f.file_size==size]
+            assert len(rows)==1, model
+            with z.open(rows[0]) as binary:
+                assert hashlib.file_digest(binary,"sha256").hexdigest()==sha
         print(dest.name,len(z.namelist()),dest.stat().st_size,digest(dest))
+        (out/(dest.name+".sha256")).write_text(digest(dest)+"  "+dest.name+"\n",encoding="ascii")
     assert dest.stat().st_size < 2**31
 
 def mac(arch):
@@ -71,27 +81,19 @@ def mac(arch):
     app=install(models=stage/"Modelos",trial=True)
     assert app.name==name+".app"
     subprocess.run(["codesign","--verify","--deep","--strict",str(app)],check=True)
-    with tarfile.open(out/(arch+".tar"),"w",dereference=False) as bundle:
-        bundle.add(app,arcname=app.name)
-    print("Mac",arch,app.name)
-
-def combine():
-    folder=base/"AudioScript-0.8.0-Beta3-Mac"
+    subprocess.run(["lipo","-verify_arch",arch,str(app/"Contents/MacOS"/name)],check=True)
+    suffix="Mac-Apple-Silicon" if arch=="arm64" else "Mac-Intel"
+    folder=base/("AudioScript-0.8.0-Beta4-"+suffix)
     folder.mkdir()
-    for arch,sub in [("arm64","Apple Silicon"),("x86_64","Intel")]:
-        dest=folder/sub
-        dest.mkdir()
-        with tarfile.open(base/"binarios"/(arch+".tar")) as tar:
-            tar.extractall(dest,filter="data")
-        app=dest/(name+".app")
-        assert os.access(app/"Contents"/"MacOS"/name,os.X_OK)
-        assert digest(app/"Contents"/"Resources"/"Manual-AM-0.8.0.pdf")==digest(stage/"Manual-AM-0.8.0.pdf")
+    target=folder/app.name
+    shutil.copytree(app,target,symlinks=True)
+    subprocess.run(["codesign","--verify","--deep","--strict",str(target)],check=True)
     docs(folder)
-    create_zip(folder,"Mac")
+    create_zip(folder,suffix)
 
 def windows():
     setup()
-    app="AudioScript-0.8.0-Beta3"
+    app="AudioScript-0.8.0-Beta4"
     subprocess.run([sys.executable,"-m","PyInstaller","AM-Windows.spec"],check=True)
     folder=stage/"dist"/app
     assert (folder/"_internal"/"bin"/"ffmpeg.exe").is_file()
@@ -102,12 +104,9 @@ def windows():
     docs(folder)
     create_zip(folder,"Windows-x64")
 
-if sys.argv[1]=="combinar":
-    assert digest(src)=="0fc367cfd07c1dbc31403a704a7e4e6757e1d9706537021743387148ebd8bbef"
-    with zipfile.ZipFile(src) as z:
-        z.extractall(stage)
-    combine()
-elif sys.argv[1]=="windows":
+if sys.argv[1]=="windows":
     windows()
-else:
+elif sys.argv[1] in ("arm64","x86_64"):
     mac(sys.argv[1])
+else:
+    raise SystemExit("Plataforma desconocida")
