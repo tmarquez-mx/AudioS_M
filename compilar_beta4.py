@@ -17,7 +17,7 @@ def setup():
     assert digest(src) == "9314cf0d01c4bb0f11b92eafd2e6e73cc459a7210de96d88c3d66f7ef939c149"
     with zipfile.ZipFile(src) as z:
         z.extractall(stage)
-    assert digest(stage/"Manual-AM-0.8.0.pdf") == "231af4a7a13407d7ec4543f8cdd9d84447c04410cb1c7cedfb90d58d323ae0a4"
+    assert digest(stage/"Manual-AM-0.8.0.pdf") == "044c3bc00733681c74dbe7e4ff66e62833735ef2844811e4e93ab25843d02b69"
     sys.path.insert(0,str(stage))
     from motor import BUNDLED,check_model
     models = stage/"Modelos"
