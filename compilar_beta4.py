@@ -82,7 +82,7 @@ def mac(arch):
     app=install(models=stage/"Modelos",trial=True)
     assert app.name==name+".app"
     subprocess.run(["codesign","--verify","--deep","--strict",str(app)],check=True)
-    subprocess.run(["lipo","-verify_arch",arch,str(app/"Contents/MacOS"/name)],check=True)
+    subprocess.run(["lipo",str(app/"Contents/MacOS"/name),"-verify_arch",arch],check=True)
     suffix="Mac-Apple-Silicon" if arch=="arm64" else "Mac-Intel"
     folder=base/("AudioScript-0.8.0-Beta4-"+suffix)
     folder.mkdir()
