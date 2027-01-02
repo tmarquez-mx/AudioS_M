@@ -14,10 +14,11 @@ def digest(path):
         return hashlib.file_digest(file,"sha256").hexdigest()
 
 def setup():
-    assert digest(src) == "9314cf0d01c4bb0f11b92eafd2e6e73cc459a7210de96d88c3d66f7ef939c149"
+    assert digest(src) == "66d38c8cc380ae488d758b56794503434fc52e9a33896e40285b8a1e020ae63f"
     with zipfile.ZipFile(src) as z:
         z.extractall(stage)
     assert digest(stage/"Manual-AM-0.8.0.pdf") == "044c3bc00733681c74dbe7e4ff66e62833735ef2844811e4e93ab25843d02b69"
+    assert digest(stage/"Manual-AM-0.8.0.pdf") in (stage/"ensayo_biblioteca.py").read_text(encoding="utf8")
     sys.path.insert(0,str(stage))
     from motor import BUNDLED,check_model
     models = stage/"Modelos"
@@ -101,6 +102,8 @@ def windows():
     assert digest(folder/"_internal"/"Manual-AM-0.8.0.pdf")==digest(stage/"Manual-AM-0.8.0.pdf")
     subprocess.run([str(folder/(app+".exe")),"--verificar-word"],env=dict(os.environ,QT_QPA_PLATFORM="offscreen"),check=True,timeout=150)
     shutil.copytree(stage/"Diagnostico",folder/"Diagnostico")
+    diag=base/"comprobar_windows.py"
+    subprocess.run([sys.executable,str(diag)],cwd=base,check=True,timeout=700)
     docs(folder)
     create_zip(folder,"Windows-x64")
 
