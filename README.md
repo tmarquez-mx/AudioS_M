@@ -3,16 +3,17 @@
   <img src="./assets/audioscript/portada.png" width="100%" alt="AudioScript Contextual Multiplataforma. Vista panorámica del Paseo de la Reforma en la Ciudad de México. Cuatro recuadros amarillos muestran fragmentos ficticios de conversaciones de peatones. «¿Cruzamos?», «Te espero.», «Por aquí.», «¿Un café?». Al fondo se distingue la silueta negra del Ángel de la Independencia.">
 </picture>
 
-**[AudioScript Contextual Multiplataforma · 0.8.0 Beta 3](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.3)**
+**[AudioScript Contextual Multiplataforma · 0.8.0 Beta 4](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.4)**
 
 AudioScript es una aplicación académica gratuita para transcribir y analizar entrevistas en tu computadora. Puedes escuchar una respuesta mientras corriges el texto, reunir citas por tema y volver a la grabación desde tus anotaciones.
 
-**[Descargar para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Windows-x64.zip)** · 870 MB  
-**[Descargar para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Mac.zip)** · Apple Silicon e Intel · 1,69 GB
+**[Descargar para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.4/AudioScript-Multiplataforma-0.8.0-Beta4-Windows-x64.zip)** · 870 MB  
+**[Descargar para Mac con Apple Silicon](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.4/AudioScript-Multiplataforma-0.8.0-Beta4-Mac-Apple-Silicon.zip)** · 833 MB  
+**[Descargar para Mac con Intel](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.4/AudioScript-Multiplataforma-0.8.0-Beta4-Mac-Intel.zip)** · 860 MB
 
 [Funciones](#funciones) · [Instalar en Windows](#windows-x64) · [Instalar en Mac](#mac) · [Entrevista de ejemplo](#volver-a-casa-al-anochecer)
 
-[Manual ilustrado de 39 páginas](./docs/Manual-AM-0.8.0-Beta3.pdf) · [Guía rápida de 4 páginas](./docs/AudioScript.pdf) · [Techiholic Labs](https://techiholic.netlify.app/audioscript-multiplataforma)
+[Manual ilustrado de 39 páginas](./docs/Manual-AM-0.8.0-Beta4.pdf) · [Guía rápida de 4 páginas](./docs/AudioScript.pdf) · [Techiholic Labs](https://techiholic.netlify.app/audioscript-multiplataforma)
 
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/audioscript/detalle-movil.png">
@@ -74,16 +75,16 @@ Vincula el audio a un material de tipo **Entrevista**. En la parte inferior de l
 
 </details>
 
-1. En **Revisar intervenciones**, escucha varios turnos de P1 y P2. Puedes filtrar pendientes, reasignar, excluir o restaurar turnos, fusionar P2 con P1 y deshacer cambios.
-2. Elige las fichas de **Participantes** o escribe los seudónimos y pulsa **Aplicar seudónimos**. Puedes desactivar la revisión para esa grabación y retomarla después.
-3. En la Mesa, activa **Mostrar diarización revisada**. Los seudónimos aparecen en negrita al margen del texto. Comprueba los turnos **Por revisar**. Puedes seleccionar citas, codificar y escribir memos. Los seudónimos del margen quedan fuera del texto original. Oculta la vista cuando quieras.
-4. Abre **Copia con voces** y guarda una copia en Word o TXT. Word conserva los seudónimos en negrita. TXT guarda texto plano.
+1. En **Revisar intervenciones**, escucha varios turnos de cada voz. La primera voz puede ser cualquiera de las dos personas, incluso si ya tienes una ficha con la etiqueta P1.
+2. Elige la ficha de **Participantes** que corresponde a cada voz y pulsa **Confirmar voces**. Los botones toman las etiquetas de tus fichas. Por ejemplo, si usas Guía y P1, verás **Asignar Guía** y **Asignar P1**. También puedes escribir seudónimos a mano.
+3. En la Mesa, activa **Mostrar diarización revisada**. Las etiquetas aparecen al margen del texto. Si cambias una etiqueta en **Participantes**, la Mesa y los botones de asignación reflejan el cambio. Comprueba los turnos **Por revisar**. Puedes seleccionar citas, codificar y escribir memos. Los seudónimos del margen quedan fuera del texto original. Oculta la vista cuando quieras.
+4. En **Copia con voces**, elige **Seudónimos** o **Etiquetas** y guarda una copia. Word conserva las voces en negrita. El TXT conserva el texto sin formato. Si falta un seudónimo, completa la ficha o elige las etiquetas.
 
 **Si diarizaste antes de transcribir**, puedes escuchar las intervenciones desde el primer momento. Para ver la copia, transcribe un segmento, revisa el borrador y pulsa **Usar borrador**. Si transcribes a mano, añade marcas de tiempo con **+ Marca**. **No es necesario volver a diarizar los tramos ya analizados.**
 
 > Antes de repetir un análisis, comprueba el alcance que muestra el aviso. La selección sustituye las asignaciones y exclusiones de los tramos elegidos. Repetir la grabación completa sustituye también los seudónimos y las correcciones de toda la entrevista.
 
-![Revisión de 12 turnos preparados para el ejemplo, con P1 vinculada a Luz y P2 a Inés.](./assets/audioscript/intervenciones.png)
+![Revisión de 12 turnos preparados para el ejemplo, con las fichas ENT y P1 vinculadas a las voces de Luz e Inés.](./assets/audioscript/intervenciones.png)
 
 *Los turnos de esta captura se prepararon para ilustrar la revisión. El [ejemplo en TXT](./assets/audioscript/volver-a-casa.txt) sirve para practicar el análisis de texto. La diarización requiere audio.*
 
@@ -96,7 +97,7 @@ Vincula el audio a un material de tipo **Entrevista**. En la parte inferior de l
 
 </details>
 
-![Mesa con Mostrar diarización revisada activo, los seudónimos Luz e Inés al margen y una cita seleccionada para codificar.](./assets/audioscript/margen.png)
+![Mesa con Mostrar diarización revisada activo, las etiquetas ENT y P1 al margen y una cita seleccionada para codificar.](./assets/audioscript/margen.png)
 
 ### Codificar y analizar
 
@@ -140,7 +141,7 @@ La exportación utiliza el texto guardado en la Mesa. Si quieres incluir un borr
 | **RIS y CSL JSON** | Crear una referencia bibliográfica de la entrevista para un gestor como Zotero. |
 | **JSON** | Exportar los datos del explorador, incluidos el texto y las anotaciones. |
 
-En **Word limpio** y **Word contextual**, activa **Incluir diarización revisada** para conservar los seudónimos en negrita. Necesitas una revisión activa y texto con marcas de tiempo.
+En **Word limpio** y **Word contextual**, activa **Incluir diarización revisada** y elige **Seudónimos** o **Etiquetas**. Las voces se incluyen en negrita. Comprueba que los datos elegidos se puedan compartir. Necesitas una revisión activa y texto con marcas de tiempo.
 
 En **Anexos al final del documento**, marca por separado los que necesites.
 
@@ -159,7 +160,7 @@ Puedes incluir los memos junto a sus citas, reunirlos al final o hacer ambas cos
 En *Volver a casa al anochecer*, Luz entrevista a Inés sobre el regreso a casa después de clase. Las dos capturas muestran el ejemplo breve. Descarga la versión que quieras consultar en Word.
 
 - [Ejemplo breve con los memos junto a las citas y el libro de códigos](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual.docx)
-- [Ejemplo de la Beta 3 con los siete anexos, incluido en los paquetes](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual-Beta3.docx)
+- [Ejemplo de la Beta 4 con los siete anexos, incluido en los paquetes](https://github.com/tmarquez-mx/AudioS_M/raw/refs/heads/main/docs/Ejemplo-Word-contextual-Beta4.docx)
 
 **Primera página · Ficha y transcripción**
 
@@ -185,19 +186,19 @@ El memo *El costo de volver sola* plantea una pregunta sobre la decisión de In�
 
 ### Windows x64
 
-1. [Descarga el ZIP para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Windows-x64.zip).
+1. [Descarga el ZIP para Windows x64](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.4/AudioScript-Multiplataforma-0.8.0-Beta4-Windows-x64.zip).
 2. En el Explorador de archivos, haz clic derecho en el ZIP y elige **Extraer todo**. Indica una carpeta nueva y espera a que termine la extracción.
-3. Abre la carpeta extraída y ejecuta `AudioScript-0.8.0-Beta3.exe`. Es una aplicación portátil. Conserva `_internal` junto al ejecutable.
+3. Abre la carpeta extraída y ejecuta `AudioScript-0.8.0-Beta4.exe`. Es una aplicación portátil. Conserva `_internal` junto al ejecutable.
 4. Para abrirla desde el escritorio, crea un acceso directo al ejecutable.
 
 ### Mac
 
 1. Abre el menú **Apple → Acerca de esta Mac**. Si ves un chip de la serie M, elige **Apple Silicon**. Si el procesador dice Intel, elige **Intel**.
-2. [Descarga el ZIP para Mac](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.3/AudioScript-Multiplataforma-0.8.0-Beta3-Mac.zip) y descomprímelo. Incluye las dos versiones.
-3. Abre la carpeta de tu procesador y arrastra **AudioScript Multiplataforma 0.8.0 Beta 3** a **Aplicaciones**.
+2. Descarga el ZIP para [Mac con Apple Silicon](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.4/AudioScript-Multiplataforma-0.8.0-Beta4-Mac-Apple-Silicon.zip) o [Mac con Intel](https://github.com/tmarquez-mx/AudioS_M/releases/download/v0.8.0-beta.4/AudioScript-Multiplataforma-0.8.0-Beta4-Mac-Intel.zip). Solo necesitas el de tu procesador.
+3. Descomprime el ZIP y arrastra **AudioScript Multiplataforma 0.8.0 Beta 4** a **Aplicaciones**.
 4. Abre la copia que quedó en **Aplicaciones**. Ya incluye los componentes necesarios para transcribir.
 
-> Ambos paquetes carecen de firma de distribución y la aplicación para Mac aún no tiene notarización de Apple. Puedes consultar las [huellas SHA-256 de los ZIP](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.3). Si el sistema bloquea la apertura, mantén las protecciones activas y consulta a quien distribuye la aplicación.
+> Los tres paquetes carecen de firma de distribución y la aplicación para Mac aún no tiene notarización de Apple. Puedes consultar las [huellas SHA-256 de los ZIP](https://github.com/tmarquez-mx/AudioS_M/releases/tag/v0.8.0-beta.4). Si el sistema bloquea la apertura, mantén las protecciones activas y consulta a quien distribuye la aplicación.
 
 ### Primeros pasos
 
